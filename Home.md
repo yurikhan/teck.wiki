@@ -8,7 +8,9 @@ Added features:
 * Up to 23 different media/application launch/application control keys (limit raised from original 13).
 * Media keys no longer confined to the <kbd>Fn</kbd> layer.
 * Non-synchronized <kbd>Num Lock</kbd> no longer tied to the status of the LED. If you press a <kbd>Num Lock</kbd>-sensitive key and your OS <kbd>Num Lock</kbd> is off, the firmware will turn it on first and back off when you stop typing.
-* Visual web-based configurator.
+* Visual web-based [configurator][2].
+
+[2]: http://yurivkhan.github.io/teck/
 
 Removed features:
 
