@@ -4,7 +4,7 @@ The base disassembly is of the model 209 version 3 firmware.
 
 In both v3 and v2, the code is the same for 209 and 207, minor differences in data:
 
-<table><tr><th colspan="2">Address</th><th rowspan="2">Feature</th><th rowspan="2">209</th><th rowspan="2">207</th><th>Comment</th></tr>
+<table><tr><th colspan="2">Address</th><th rowspan="2">Feature</th><th rowspan="2">209</th><th rowspan="2">207</th><th rowspan="2">Comment</th></tr>
 <tr><th>v2</th><th>v3</th></tr>
 <tr><td>0115<br />0122</td><td>011D<br />012A</td><td>DIP4</td><td><kbd>Euro2</kbd>→<kbd>Yen</kbd></td><td>→<kbd>Tab</kbd></td><td></td></tr>
 <tr><td>056C</td><td>0743</td><td>PC layout Right blank key</td><td><kbd>Ro</kbd></td><td><kbd>Henkan</kbd></td><td rowspan="2">Physically absent</td></tr>
