@@ -37,4 +37,4 @@ Mechanically, in 104/105 the <kbd>-_</kbd> is located at the top left, <kbd>-_</
 
 ## Conclusion
 
-The differences between firmwares are not that significant, and are mostly due to accommodate layout differences. I’m led to believe the modded firmware can be flashed in any model, with appropriate configuration.
+The variations between firmwares of the same version for different models are not that significant, and are mostly due to accommodate layout changes. I’m led to believe the modded firmware can be flashed in any model, with appropriate configuration.
