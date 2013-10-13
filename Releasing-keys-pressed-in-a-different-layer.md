@@ -27,6 +27,8 @@ Same idea, different data structure. Instead of bit arrays, use an associative a
 
 Data memory cost: Per each slot, one byte for the key index, another byte for the layer number. There must be enough slots to accommodate any keys that can be pressed simultaneously. In a keyboard implementing the Boot HID protocol, this means 8 shift keys (`LSuper`, `LAlt`, `LShift`, `LCtrl` and their right-hand counterparts) and 6 normal keys. Additionally, up to one media key can be reported through the second endpoint. All that adds up to 30 bytes.
 
+What happens if the user manages to overflow the array? Well, for example, we can just drop the new entry on the floor, and still assume current layer when releasing a key whose index is not in the associative array. This will exhibit the same problem, but in addition to releasing keys in the wrong order, the user will have to hold down 15 keys. Serves them right, I’d say.
+
 Code cost: Easier arithmetics, but loops in the associative array lookup code. (If lookup performance proves to be an issue, it can be made faster by taking the key column number as the initial index, turning the data structure into a [hash table with open addressing](http://en.wikipedia.org/wiki/Hash_table#Open_addressing). But I doubt it is worth the trouble.)
 
 This approach scales to up to 8 modifier bits, or up to 256 layers.
