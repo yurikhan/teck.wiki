@@ -13,7 +13,7 @@ The problem, in general, affects any keys that are different in the main and Fn 
 
 ## Solution scheme 1
 
-For each key, store which modifiers were active at the time when that key went down, in bit arrays. When the key is releasing, use these stored flags instead of the current flags to determine the key code.
+For each key, store which modifiers were active at the time when that key went down, in bit arrays. When the key is released, use these stored flags instead of the current flags to determine the key code.
 
 Data memory cost: 2 arrays of 144 bits each. (Internally, the keyboard pretends to have 144 keys, although only 88 are connected.) This adds up to 36 bytes.
 
