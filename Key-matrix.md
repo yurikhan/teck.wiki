@@ -2,7 +2,7 @@ The keys of the Truly Ergonomic keyboard are arranged in 18 groups which I will 
 
 The firmware numbers columns from 0 to 17, and scans them in this order. In each column, bits are numbered 0 (least significant) to 7 (most significant). The key index is obtained by multiplying the column index by 8, then adding the bit index.
 
-To read a column, the firmware sets one bit in the ports P1÷P3 to 0 while all others are held at 1, and reads port P0. A zero bit means that the corresponding key is down; a one bit means the key is up.
+To read a column, the firmware sets one bit in the ports P1÷P3 to 0 while all others are held at 1, and reads port P0. A zero bit means that the corresponding key is down; a one bit means the key is up. (The value is immediately bit-complemented, so that down keys are represented as 1 in all subsequent data flow.)
 
 ```
 Port   P1                       P2                       P3
