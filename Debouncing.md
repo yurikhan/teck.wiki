@@ -49,6 +49,12 @@ The drawback is that the duration of one column scan is now 3ms, so the interval
 
 # Other algorithms
 
+## No debouncing
+
+Since there is a 583µs delay between each two successive column samplings and there are 18 columns, in theory, this gives each column a 10.71 millisecond sampling interval, which should be enough for any noise to die out.
+
+In practice, this is not the case; on my test keyboard, removing the debouncing code gives noticeable chatter in the left Shift, left Ctrl and Enter keys.
+
 ## Bitwise filter over past readings
 
 [An article by The Ganssle Group](http://www.ganssle.com/debouncing-pt2.htm) describes an algorithm to debounce a whole column at once. They keep a circular buffer of several (≈10) last readings, and use their bitwise AND as the debounced output. They recommend to take readings from a timer interrupt handler, e.g. every 1ms. The algorithm has two customization parameters — the interval between reads and the size of the circular buffer — whose product gives the resulting debouncing interval. (For 1ms read interval and 10 readings, the key must produce the “down” bit value for 9ms to be considered stable-down; if any of the 10 readings is “up” then it’s taken to be stable-up.)
