@@ -17,14 +17,15 @@ The original firmware (which my hack is based on) contains some code that looks 
 * Keep the last seen state of each [column](Key-matrix) in memory at 26h÷37h.
 * Read each column in turn.
  * If the new column value is equal to the last, return without registering any new events.
- * Wait for 75µs (100 iterations of `micro_delay`).
+ * Wait for 117µs (100 iterations of `micro_delay`).
  * Read the same column again.
  * Loop until the two readings give the same value. (This can trigger the early break if the next reading gives the previous stored value.)
  * Process the changed keys (if any).
  * Store the new value into the “last seen” array.
+ * Delay for 500 iterations
 * When the column index advances to 18, transmit a HID report to the host.
 
-In this scheme, changes stabilize after two reads of the same value, either immediately subsequent, or after a 75µs delay. This can be described as 75µs debouncing interval.
+In this scheme, changes stabilize after two reads of the same value, either immediately subsequent, or after a 117µs delay. This can be described as 117µs debouncing interval.
 
 ## v3.16
 
@@ -59,3 +60,14 @@ This method uses N bytes of memory per column for the circular buffers (where N 
 Scott Dattalo [uses](http://www.dattalo.com/technical/software/pic/debounce.html) a clever technique known as vertical counters. This allows to track the time for which a change has been stable, using only a few bits for each counter. The change becomes stable when the counter overflows.
 
 Vertical counters use log2(N) bytes of memory per column, where N is the counter period. So, 2 bytes allow to track 4 samples, while 3 bytes can track 8 samples. Sampling rate can be adjusted separately.
+
+Assume a 2-bit counter. This takes 36 bytes of memory, and gives a 4-sample stabilization interval. Assuming the delay in `read_column` of 10 iterations (11.7µs) and keeping the original delay between subsequent column scans (500 iterations or 583µs), the sampling rate of each column works out to 18 × (583+11.7)µs = 10.71ms; thus 32.13ms stabilization interval, which is 6 times the recommended value.
+
+Therefore, the default sampling interval will need to be reduced from 500 iterations to about 70. The formula for sampling delay iteration count is <var>t</var> × 1000/63 − 10, where <var>t</var> is in milliseconds. Here are some values:
+
+* 3ms 38
+* 5ms 70
+* 7ms 100
+* 10ms 150
+* 15ms 230
+* 20ms 300
