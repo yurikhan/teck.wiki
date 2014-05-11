@@ -70,3 +70,5 @@ END
 ```
 
 Now, if everything works as it should, then after flashing this program, the device will reboot back to the ISP DFU code, ready for another reflash.
+
+Testing shows it is indeed the case. So we are ready for further experimentation.
