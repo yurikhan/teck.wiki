@@ -49,9 +49,9 @@ int main(void)
 		reboot_to_isp();
 	}
 	TMOD = T0_M0; /* Set timer 0 to mode 1 — 16-bit counter */
-	PT0 = true;
-	ET0 = true;
-	EA = true;
+	PT0 = true;   /* Set timer 0 interrupt to high priority */
+	ET0 = true;   /* Enable timer 0 interrupt */
+	EA = true;    /* Enable interrupts */
 	while (true)
 	{
 		nLED2 = true;
