@@ -2,4 +2,4 @@
 2. [[SDCC02. Safety switch]]
 3. [[SDCC03. Pin I/O]]
 4. [[SDCC04. Tapping the timer]]
-5. [[SDCC05. Scanning the key matrix]]
+5. [[SDCC05. Implementing a USB HID device]]
