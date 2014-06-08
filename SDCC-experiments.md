@@ -2,4 +2,5 @@
 2. [[SDCC02. Safety switch]]
 3. [[SDCC03. Pin I/O]]
 4. [[SDCC04. Tapping the timer]]
-5. [[SDCC05. Implementing a USB HID device]]
+5. [[SDCC04a. Interlude: Typing out MG84FL54’s registers]]
+6. [[SDCC05. Implementing a USB HID device]]
