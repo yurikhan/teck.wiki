@@ -4,4 +4,4 @@
 4. [[SDCC04. Tapping the timer]]
 5. [[SDCC04a. Interlude: Typing out MG84FL54’s registers]]
 6. [[SDCC04b. Reacting to keys]]
-7. [[SDCC05. Implementing a USB HID device]]
+7. [[SDCC05a. Connecting to the USB host and receiving a reset]]
