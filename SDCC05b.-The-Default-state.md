@@ -425,3 +425,13 @@ const UsbDeviceDescriptor __code device_descriptor = {
 	.bNumConfigurations = 1
 };
 ```
+
+(I’m using a different Product ID so as not to interfere with my main keyboard, which is, of course, another Truly Ergonomic. 030C is the Product ID in production mode; when in ISP DFU mode, the device identifies itself as 030B.)
+
+----
+
+This was a long post, and we’re only halfway to the Configured state. Next is going to be even longer ;)
+
+If you are following along, see the full code in commit [dd042de][].
+
+[dd042de]: https://github.com/yurivkhan/teck/tree/dd042de59b366554d4c828551c72a0cc537f4a35
