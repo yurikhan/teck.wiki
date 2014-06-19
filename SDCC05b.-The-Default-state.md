@@ -432,6 +432,25 @@ const UsbDeviceDescriptor __code device_descriptor = {
 
 This was a long post, and we’re only halfway to the Configured state. Next is going to be even longer ;)
 
-If you are following along, see the full code in commit [dd042de][].
-
+If you are following along, see the full code in commit [dd042de][]. When uploaded into the device, it first lights the rightmost LED (indicating it entered the Default state), then turns it off and lights the leftmost one as it gets Assigned an address. The middle LED keeps blinking to indicate that the main program runs.
 [dd042de]: https://github.com/yurivkhan/teck/tree/dd042de59b366554d4c828551c72a0cc537f4a35
+
+At the same time, the Linux system log spews these lines:
+
+```
+[438433.592151] usb 2-3.1: new full-speed USB device number 88 using ehci-pci
+[438443.700282] usb 2-3.1: unable to read config index 0 descriptor/start: -110
+[438443.700288] usb 2-3.1: can't read configurations, error -110
+[438443.792186] usb 2-3.1: new full-speed USB device number 89 using ehci-pci
+[438453.900287] usb 2-3.1: unable to read config index 0 descriptor/start: -110
+[438453.900293] usb 2-3.1: can't read configurations, error -110
+[438453.992164] usb 2-3.1: new full-speed USB device number 90 using ehci-pci
+[438464.012290] usb 2-3.1: unable to read config index 0 descriptor/start: -110
+[438464.012295] usb 2-3.1: can't read configurations, error -110
+[438464.104165] usb 2-3.1: new full-speed USB device number 91 using ehci-pci
+[438474.124296] usb 2-3.1: unable to read config index 0 descriptor/start: -110
+[438474.124301] usb 2-3.1: can't read configurations, error -110
+[438474.128170] hub 2-3:1.0: unable to enumerate USB device on port 1
+```
+
+The kernel is telling us it can’t read the device’s configuration descriptors. That’s expected, as we don’t yet have any. But having at least one configuration is a requirement for being Configured, and being configured is the main point of any USB device. So that will be our next focus.
