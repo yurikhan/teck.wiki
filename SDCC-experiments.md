@@ -6,3 +6,4 @@
 6. [[SDCC04b. Reacting to keys]]
 7. [[SDCC05a. Connecting to the USB host and receiving a reset]]
 8. [[SDCC05b. The Default state]]
+9. [[SDCC05c. Configuration descriptor]]
