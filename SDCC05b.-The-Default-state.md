@@ -94,7 +94,7 @@ When the host sends us anything, we will receive a USB interrupt with the flag `
 
 Now we need to read it out of the FIFO. To read the received data, we clear `EDOVW` in `RXSTAT` and then repeatedly read the `RXDAT` register.
 
-We then acknowledge the receipt of the Setup token, handle the request, and tell the USB subsystem that we’re done with this transfer:
+We then acknowledge the receipt of the Setup token, handle the request, and tell the USB subsystem that we’re done with this transfer. If request handling fails, we stall the endpoint 0:
 
 ```c
 void usb_receive(uint8_t __near * buffer, uint8_t size) __using(3)
@@ -121,7 +121,10 @@ void usb_isr(void) __interrupt(15) __using(3)
 			RXSTAT &= ~EDOVW;
 			usb_receive((unsigned char __near *)&request, sizeof(request));
 			RXSTAT &= ~RXSETUP;
-			usb_request();
+			if (!usb_request())
+			{
+				EPCON |= TXSTL | RXSTL;
+			}
 			RXCON |= RXFFRC;
 		}
 	}
@@ -194,14 +197,14 @@ So, let’s for now just define all we need ourselves.
 The `usb_request` function will ultimately need to dispatch on the `bmRequestType` and `bRequest` fields and handle the request. We do each level of dispatch in a separate function. First, see if the request is directed at the Device, one of its Interfaces, or any of their Endpoints:
 
 ```c
-void usb_request(void) __using(3)
+bool usb_request(void) __using(3)
 {
 	switch (request.bmRequestType & recipient_mask)
 	{
 	case recipient_device:
-		usb_device_request();
-		break;
+		return usb_device_request();
 	}
+	return false;
 }
 ```
 
@@ -210,14 +213,14 @@ In the Default state, we only handle Device requests; will add more recipients l
 Then, whether it is a Standard request or Class-specific. (Also Vendor-specific when we get to that.)
 
 ```c
-void usb_device_request(void) __using(3)
+bool usb_device_request(void) __using(3)
 {
 	switch (request.bmRequestType & rtype_mask)
 	{
 	case rtype_standard:
-		usb_standard_device_request();
-		break;
+		return usb_standard_device_request();
 	}
+	return false;
 }
 ```
 
@@ -226,32 +229,32 @@ Again, we only handle a couple of Standard requests. These are `GET_DESCRIPTOR` 
 The latter has one quirk. In response to it, we must take the address assigned to us and assign it to the `UADDR` register. But we must not do that until after the whole control transfer is over. So we just stash the new address into a variable, to be dealt with later, and send a zero-length status response.
 
 ```c
-void usb_standard_device_request(void) __using(3)
+bool usb_standard_device_request(void) __using(3)
 {
 	switch (request.bRequest)
 	{
 	case request_GET_DESCRIPTOR:
-		usb_get_device_descriptor();
-		return;
+		return usb_get_device_descriptor();
 	case request_SET_ADDRESS:
 		new_address = request.wValue;
-		usb_transmit(0, 0);
-		return;
+		usb_transmit_dynamic(0);
+		return true;
 	}
+	return false;
 }
 ```
 
 For `GET_DESCRIPTOR`, we just continue the pattern of dispatching.
 
 ```c
-void usb_get_device_descriptor(void) __using(3)
+bool usb_get_device_descriptor(void) __using(3)
 {
 	switch (utohs(request.wValue) >> 8) // Descriptor type
 	{
 	case dtype_DEVICE:
-		usb_transmit_descriptor(&device_descriptor, sizeof(device_descriptor));
-		return;
+		return usb_transmit_descriptor(&device_descriptor, sizeof(device_descriptor));
 	}
+	return false;
 }
 ```
 
@@ -311,7 +314,6 @@ void usb_transmit_chunk(void) __using(3)
 	{
 		usb_transmit_ptr = 0;
 	}
-	TXCON |= TXFFRC;
 }
 ```
 
@@ -345,6 +347,17 @@ void usb_transmit_done(void) __using(3)
 		new_address = 0;
 		set_state(state_address);
 	}
+}
+```
+
+The `usb_transmit_dynamic` function I used in `SET_ADDRESS` handling will be used when we only have a few bytes to transmit and they are not constant. It needs to set up the globals so that the interrupt handler will do the right thing:
+
+```c
+void usb_transmit_dynamic(uint8_t size) __using(3)
+{
+	usb_transmit_ptr = 0;
+	usb_transmit_size = 0;
+	TXCNT = size;
 }
 ```
 
