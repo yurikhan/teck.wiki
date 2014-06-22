@@ -118,12 +118,13 @@ void usb_isr(void) __interrupt(15) __using(3)
 		EPINDEX = 0;
 		if (RXSTAT & RXSETUP) // Got a complete Setup token
 		{
+			EPCON &= ~(TXSTL | RXSTL); // Recover from previous error if any
 			RXSTAT &= ~EDOVW;
 			usb_receive((unsigned char __near *)&request, sizeof(request));
 			RXSTAT &= ~RXSETUP;
 			if (!usb_request())
 			{
-				EPCON |= TXSTL | RXSTL;
+				EPCON |= TXSTL | RXSTL; // Signal error
 			}
 			RXCON |= RXFFRC;
 		}
