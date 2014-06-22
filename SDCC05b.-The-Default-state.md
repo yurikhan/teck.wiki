@@ -456,6 +456,7 @@ At the same time, the Linux system log spews these lines:
 [571048.550572] usb 2-3.1: chopping to 0 config(s)
 [571048.550575] usb 2-3.1: New USB device found, idVendor=0e6a, idProduct=030d
 [571048.550577] usb 2-3.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
-[571048.550676] usb 2-3.1: no configuration chosen from 0 choices```
+[571048.550676] usb 2-3.1: no configuration chosen from 0 choices
+```
 
 The kernel is telling us it can’t read the device’s configuration descriptors. That’s expected, as we don’t yet have any. But having at least one configuration is a requirement for being Configured, and being configured is the main point of any USB device. So that will be our next focus.
