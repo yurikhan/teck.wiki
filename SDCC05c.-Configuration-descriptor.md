@@ -432,13 +432,14 @@ The above is the reference report descriptor for a HID Boot keyboard, transcribe
 
 ----
 
-Now the Linux system log after connecting our device looks like this:
+[Now][] the Linux system log after connecting our device looks like this:
+[Now]: https://github.com/yurivkhan/teck/tree/e8cbd15b08cdb633b4f83dfca089b229b4789243
 
 ```
-[534025.932158] usb 2-3.1: new full-speed USB device number 104 using ehci-pci
-[534031.041159] usb 2-3.1: New USB device found, idVendor=0e6a, idProduct=030d
-[534031.041164] usb 2-3.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
-[534036.040304] usb 2-3.1: can't set config #1, error -110
+[578959.616087] usb 2-3.1: new full-speed USB device number 15 using ehci-pci
+[578959.726088] usb 2-3.1: New USB device found, idVendor=0e6a, idProduct=030d
+[578959.726093] usb 2-3.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[578959.726783] usb 2-3.1: can't set config #1, error -32
 ```
 
 That is, it knows our vendor and product IDs, it got our Manufacturer, Product, and Serial Number strings (which we do not set yet), and it decided to choose configuration 1 (our only, as we told it), but was unable because we don’t handle the SET_CONFIGURATION request.
