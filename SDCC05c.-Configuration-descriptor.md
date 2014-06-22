@@ -198,38 +198,6 @@ bool usb_get_device_configuration_descriptor(void) __using(3)
 	return false;
 }
 
-bool usb_get_device_hid_descriptor(void) __using(3)
-{
-	switch (utohs(request.wIndex)) // Interface index
-	{
-	case 1:
-		switch (utohs(request.wValue) & 0xFF) // HID descriptor index
-		{
-		case 0:
-			usb_transmit_descriptor(&full_configuration_descriptor.hid_descriptor,
-				sizeof(HidDescriptor));
-			return true;
-		}
-	}
-	return false;
-}
-
-bool usb_get_device_hid_report_descriptor(void) __using(3)
-{
-	switch (utohs(request.wIndex)) // Interface index
-	{
-	case 1:
-		switch (utohs(request.wValue) & 0xFF) // Report descriptor index
-		{
-		case 0:
-			usb_transmit_descriptor(&hid_report_descriptor,
-				sizeof(hid_report_descriptor));
-			return true;
-		}
-	}
-	return false;
-}
-
 bool usb_get_device_descriptor(void) __using(3)
 {
 	switch (utohs(request.wValue) >> 8) // Descriptor type
@@ -239,16 +207,12 @@ bool usb_get_device_descriptor(void) __using(3)
 		return true;
 	case dtype_CONFIGURATION:
 		return usb_get_device_configuration_descriptor();
-	case dtype_HID:
-		return usb_get_device_hid_descriptor();
-	case dtype_HID_REPORT:
-		return usb_get_device_hid_report_descriptor();
 	}
 	return false;
 }
 ```
 
-Notice how, in each of the handlers, we switch on the index of the descriptor we are asked, and, for the class-specific descriptors, also on the index of the interface. For now, we are pretending that we have a single interface, with one additional endpoint, and one report descriptor.
+For now, we are pretending that we have a single interface, with one additional endpoint, and one report descriptor.
 
 Notice also that the host asks us for our Configuration Index 0, but we give it a structure with member `bConfigurationValue` set to 1. This is because the configuration value 0 is reserved for the Assigned state, while any non-zero configuration values move the device into Configured state.
 
@@ -433,7 +397,7 @@ The above is the reference report descriptor for a HID Boot keyboard, transcribe
 ----
 
 [Now][] the Linux system log after connecting our device looks like this:
-[Now]: https://github.com/yurivkhan/teck/tree/e8cbd15b08cdb633b4f83dfca089b229b4789243
+[Now]: https://github.com/yurivkhan/teck/tree/2d5d0f8b0ce03bb62a07e322f874d7968a7b0b5c
 
 ```
 [578959.616087] usb 2-3.1: new full-speed USB device number 15 using ehci-pci
