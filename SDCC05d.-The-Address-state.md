@@ -28,7 +28,7 @@ In the Address state, things get more interesting.
 
 Let’s deal with the case of `SET_ADDRESS(0)` first. Last time we used 0 as the sentinel value meaning “there is no outstanding SET_ADDRESS request”. This won’t do, but we can make 0xFF the sentinel, because real addresses are guaranteed to be less than 128.
 
-[99a23d9](https://github.com/yurivkhan/teck/commit/99a23d979471390f9b1346f7865b2f70a9c0197d)
+[17545d5](https://github.com/yurivkhan/teck/commit/17545d597c164e179bec4c272b84506f9a768931)
 
 ----
 
@@ -36,19 +36,19 @@ Next, the remote wakeup. Add another global to track whether remote wakeup is en
 
 We will use this variable when actually implementing suspend and resume.
 
-[2fc6b47](https://github.com/yurivkhan/teck/commit/2fc6b47a5ce2ecd16ceb4383a11e4e13a2638be3)
+[293daf7](https://github.com/yurivkhan/teck/commit/293daf72631d71d4c4817cddb11138b83c479871)
 
 ----
 
 That does it for `GET_STATUS` requests directed at the Device, but we also need to handle them for Endpoint. Add another `case` branch in the `switch` by recipient in `usb_request`, repeat dispatch by request type, then request ID, then endpoint index. For Endpoint 0, tell we’re not halted.
 
-[c4075e5](https://github.com/yurivkhan/teck/commit/c4075e5668117fee923234e10560e9c0083ec782)
+[6b88453](https://github.com/yurivkhan/teck/commit/6b884532cf46ba5043c30e11f92359cff0feda99)
 
 ----
 
 Lastly, let’s handle `SET_CONFIGURATION` and `GET_CONFIGURATION`. Add another global for the currently selected configuration. Initialize to 0 on startup, reset and address assignment. For `GET_CONFIGURATION`, return the current value. For `SET_CONFIGURATION`, check the requested value’s range, store it, and transition to either Address or Configured state.
 
-[8450aae](https://github.com/yurivkhan/teck/commit/8450aaea9e712f0be2508cb3e836ce4b44ca8afb)
+[d1ce807](https://github.com/yurivkhan/teck/commit/d1ce80707c39b2118101afc75bcd58c003895271)
 
 ----
 
