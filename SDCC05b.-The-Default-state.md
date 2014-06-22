@@ -451,19 +451,11 @@ If you are following along, see the full code in commit [dd042de][]. When upload
 At the same time, the Linux system log spews these lines:
 
 ```
-[438433.592151] usb 2-3.1: new full-speed USB device number 88 using ehci-pci
-[438443.700282] usb 2-3.1: unable to read config index 0 descriptor/start: -110
-[438443.700288] usb 2-3.1: can't read configurations, error -110
-[438443.792186] usb 2-3.1: new full-speed USB device number 89 using ehci-pci
-[438453.900287] usb 2-3.1: unable to read config index 0 descriptor/start: -110
-[438453.900293] usb 2-3.1: can't read configurations, error -110
-[438453.992164] usb 2-3.1: new full-speed USB device number 90 using ehci-pci
-[438464.012290] usb 2-3.1: unable to read config index 0 descriptor/start: -110
-[438464.012295] usb 2-3.1: can't read configurations, error -110
-[438464.104165] usb 2-3.1: new full-speed USB device number 91 using ehci-pci
-[438474.124296] usb 2-3.1: unable to read config index 0 descriptor/start: -110
-[438474.124301] usb 2-3.1: can't read configurations, error -110
-[438474.128170] hub 2-3:1.0: unable to enumerate USB device on port 1
-```
+[571048.440201] usb 2-3.1: new full-speed USB device number 113 using ehci-pci
+[571048.550567] usb 2-3.1: unable to read config index 0 descriptor/start: -32
+[571048.550572] usb 2-3.1: chopping to 0 config(s)
+[571048.550575] usb 2-3.1: New USB device found, idVendor=0e6a, idProduct=030d
+[571048.550577] usb 2-3.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[571048.550676] usb 2-3.1: no configuration chosen from 0 choices```
 
 The kernel is telling us it can’t read the device’s configuration descriptors. That’s expected, as we don’t yet have any. But having at least one configuration is a requirement for being Configured, and being configured is the main point of any USB device. So that will be our next focus.
