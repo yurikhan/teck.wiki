@@ -8,3 +8,4 @@
 8. [[SDCC05b. The Default state]]
 9. [[SDCC05c. Configuration descriptor]]
 10. [[SDCC05d. The Address state]]
+11. [[SDCC05e. The Configured state]]
