@@ -1,6 +1,6 @@
 Last time, we got to the Address state, but it’s not yet the end of bus enumeration. At the very least, we need to have a Configuration descriptor and to communicate it to the host when asked.
 
-In the Device descriptor we said we have one Configuration. So the host will next ask us for the descriptor of Configuration 1, by sending us a Device GET_DESCRIPTOR request with `wValue` containing the Configuration descriptor type in the high byte and 1 (the configuration index) in the low byte.
+In the Device descriptor we said we have one Configuration. So the host will next ask us for the descriptor of Configuration 1, by sending us a Device `GET_DESCRIPTOR` request with `wValue` containing the Configuration descriptor type in the high byte and 1 (the configuration index) in the low byte.
 
 In response to this request, we need to transmit the configuration descriptor itself, then each of the Interface descriptors with all of their Endpoint descriptors interleaved. As a HID device, we are also expected to send with each Interface descriptor its HID descriptor, right before the Endpoint descriptors; then the host will ask us for the class-specific Report descriptor.
 
@@ -186,20 +186,19 @@ const UsbFullConfigurationDescriptor __code full_configuration_descriptor = {
 	}
 };
 
-void usb_get_device_configuration_descriptor(void) __using(3)
+bool usb_get_device_configuration_descriptor(void) __using(3)
 {
 	switch (utohs(request.wValue) & 0xFF) // Configuration index
 	{
 	case 0:
 		usb_transmit_descriptor(&full_configuration_descriptor,
 			sizeof(full_configuration_descriptor));
-		break;
-	default:
-		EPCON |= RXSTL | TXSTL;
+		return true;
 	}
+	return false;
 }
 
-void usb_get_device_hid_descriptor(void) __using(3)
+bool usb_get_device_hid_descriptor(void) __using(3)
 {
 	switch (utohs(request.wIndex)) // Interface index
 	{
@@ -209,16 +208,13 @@ void usb_get_device_hid_descriptor(void) __using(3)
 		case 0:
 			usb_transmit_descriptor(&full_configuration_descriptor.hid_descriptor,
 				sizeof(HidDescriptor));
-			break;
-		default:
+			return true;
 		}
-		// fallthrough
-	default:
-		EPCON |= RXSTL | TXSTL;
 	}
+	return false;
 }
 
-void usb_get_device_hid_report_descriptor(void) __using(3)
+bool usb_get_device_hid_report_descriptor(void) __using(3)
 {
 	switch (utohs(request.wIndex)) // Interface index
 	{
@@ -228,32 +224,27 @@ void usb_get_device_hid_report_descriptor(void) __using(3)
 		case 0:
 			usb_transmit_descriptor(&hid_report_descriptor,
 				sizeof(hid_report_descriptor));
-			break;
-		default:
+			return true;
 		}
-		// fallthrough
-	default:
-		EPCON |= RXSTL | TXSTL;
 	}
+	return false;
 }
 
-void usb_get_device_descriptor(void) __using(3)
+bool usb_get_device_descriptor(void) __using(3)
 {
 	switch (utohs(request.wValue) >> 8) // Descriptor type
 	{
 	case dtype_DEVICE:
 		usb_transmit_descriptor(&device_descriptor, sizeof(device_descriptor));
-		return;
+		return true;
 	case dtype_CONFIGURATION:
-		usb_get_device_configuration_descriptor();
-		return;
+		return usb_get_device_configuration_descriptor();
 	case dtype_HID:
-		usb_get_device_hid_descriptor();
-		return;
+		return usb_get_device_hid_descriptor();
 	case dtype_HID_REPORT:
-		usb_get_device_hid_report_descriptor();
-		return;
+		return usb_get_device_hid_report_descriptor();
 	}
+	return false;
 }
 ```
 
