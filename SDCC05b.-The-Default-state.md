@@ -446,8 +446,8 @@ const UsbDeviceDescriptor __code device_descriptor = {
 
 This was a long post, and we’re only halfway to the Configured state. Next is going to be even longer ;)
 
-If you are following along, see the full code in commit [dd042de][]. When uploaded into the device, it first lights the rightmost LED (indicating it entered the Default state), then turns it off and lights the leftmost one as it gets Assigned an address. The middle LED keeps blinking to indicate that the main program runs.
-[dd042de]: https://github.com/yurivkhan/teck/tree/dd042de59b366554d4c828551c72a0cc537f4a35
+If you are following along, see the full code in commit [0158900][]. When uploaded into the device, it first lights the rightmost LED (indicating it entered the Default state), then turns it off and lights the leftmost one as it gets Assigned an address. The middle LED keeps blinking to indicate that the main program runs.
+[0158900]: https://github.com/yurivkhan/teck/tree/0158900317ab1a15b72374465a0db285386d1c3b
 
 At the same time, the Linux system log spews these lines:
 
