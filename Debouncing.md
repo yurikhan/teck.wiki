@@ -63,7 +63,7 @@ This method uses N bytes of memory per column for the circular buffers (where N 
 
 ## Vertical counters
 
-Scott Dattalo [uses](http://www.dattalo.com/technical/software/pic/debounce.html) a clever technique known as vertical counters. This allows to track the time for which a change has been stable, using only a few bits for each counter. The change becomes stable when the counter overflows.
+Scott Dattalo [uses](http://web.archive.org/web/20130616230945/http://www.dattalo.com/technical/software/pic/debounce.html) a clever technique known as vertical counters. This allows to track the time for which a change has been stable, using only a few bits for each counter. The change becomes stable when the counter overflows.
 
 Vertical counters use log2(N) bytes of memory per column, where N is the counter period. So, 2 bytes allow to track 4 samples, while 3 bytes can track 8 samples. Sampling rate can be adjusted separately.
 
